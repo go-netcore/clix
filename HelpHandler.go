@@ -6,6 +6,9 @@ package clix
 
 import (
 	"fmt"
+	"sort"
+
+	"github.com/go-netcore/core"
 )
 
 type helpHandler struct {
@@ -15,19 +18,31 @@ type helpHandler struct {
 func (t *helpHandler) Ctor() {}
 
 func (t *helpHandler) CtorScope(invokers map[string]ICommandInvoker) {
+	if invokers == nil {
+		invokers = make(map[string]ICommandInvoker)
+	}
 	t.invokers = invokers
 }
 
 func (t *helpHandler) Configure() (IOptionsHandler[any], *OptionsCollection) {
-	return &helpOptionsHandler{}, &OptionsCollection{}
-
+	options := core.New[*OptionsCollection]()
+	return &helpOptionsHandler{}, options
 }
 
 func (t *helpHandler) Invoke(obj any) []any {
 	fmt.Println()
 	fmt.Println("Command List:")
-	for c, u := range t.invokers {
-		fmt.Printf("%15s   - %s", c, u.Usage())
+	commands := make([]string, 0, len(t.invokers))
+	for command := range t.invokers {
+		commands = append(commands, command)
+	}
+	sort.Strings(commands)
+	for _, command := range commands {
+		usage := ""
+		if invoker := t.invokers[command]; invoker != nil {
+			usage = invoker.Usage()
+		}
+		fmt.Printf("%15s   - %s", command, usage)
 		fmt.Println()
 	}
 	fmt.Println("input: [command] -h for help")
