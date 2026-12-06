@@ -10,4 +10,4 @@
 // This framework adopts the OOP principle, most of which are abstract definitions.
 // The design is a bit complicated (it is over designed, sometimes I am confused also). It aims at
 // making tools for GO-NETCORE, and is strongly not recommended.
-package cli
+package clix

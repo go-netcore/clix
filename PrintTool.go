@@ -2,7 +2,7 @@
 // source code is governed by Apache-style license that can
 // be found in the LICENSE file.
 
-package cli
+package clix
 
 //***************************************************************************
 //* 控制台打印工具
