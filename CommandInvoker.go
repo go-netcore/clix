@@ -122,7 +122,7 @@ func (t *CommandInvoker[T]) EntryWithError(args []string, cb func([]any)) error 
 	}
 
 	if helpRequested {
-		if err := t.oc.help(""); err != nil && !errors.Is(err, errHelpRequested) {
+		if err := t.oc.help(t.Usage()); err != nil && !errors.Is(err, errHelpRequested) {
 			return err
 		}
 		return nil

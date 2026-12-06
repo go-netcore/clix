@@ -29,10 +29,10 @@
 ## Installation
 
 ```bash
-go get github.com/go-netcore/clix@v0.9.4
+go get github.com/go-netcore/clix@v0.9.5
 ```
 
-> `v0.9.4` is the current production baseline. Production projects should pin the module version explicitly.
+> `v0.9.5` is the current production baseline. Production projects should pin the module version explicitly.
 
 ## Quick Start
 

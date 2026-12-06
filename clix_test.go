@@ -290,6 +290,9 @@ func TestCommandInvokerHelpAndUnconfiguredState(t *testing.T) {
 	if !strings.Contains(output, "required arguments") {
 		t.Fatalf("help output lacks required marker: %q", output)
 	}
+	if !strings.Contains(output, "Usage: test [options]") || strings.Contains(output, "gnc") {
+		t.Fatalf("help output does not use handler usage: %q", output)
+	}
 	assertPanic(t, func() {
 		(&CommandInvoker[string]{}).Entry(nil, nil)
 	})
@@ -448,6 +451,9 @@ func TestOptionsCollectionValidationAndDeterminism(t *testing.T) {
 	})
 	if strings.Index(output, "[-h]") > strings.Index(output, "[-n]") {
 		t.Fatalf("help order is not registration order: %q", output)
+	}
+	if !strings.Contains(output, "Usage: [command] -[option] <argument>") || strings.Contains(output, "gnc") {
+		t.Fatalf("empty usage did not use the generic fallback: %q", output)
 	}
 	assertPanic(t, func() { options.Add(" ", func(string) error { return nil }, "", false, false) })
 	assertPanic(t, func() { options.Add("bad", nil, "", false, false) })

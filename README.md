@@ -29,10 +29,10 @@
 ## 安装
 
 ```bash
-go get github.com/go-netcore/clix@v0.9.4
+go get github.com/go-netcore/clix@v0.9.5
 ```
 
-> `v0.9.4` 是当前生产基线；生产项目应显式固定模块版本。
+> `v0.9.5` 是当前生产基线；生产项目应显式固定模块版本。
 
 ## 快速开始
 

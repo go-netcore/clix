@@ -116,7 +116,10 @@ func (t *OptionsCollection) help(s string) error {
 		fmt.Printf("  %-8s - %s : %s", "[-"+option+"]", usage, kind)
 		fmt.Println()
 	}
-	fmt.Println("Usage: gnc [command] -[option] <argument>")
+	if strings.TrimSpace(s) == "" {
+		s = "[command] -[option] <argument>"
+	}
+	fmt.Println("Usage: " + s)
 	return errHelpRequested
 }
 
